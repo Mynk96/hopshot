@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Delete Screenshots on Mac: One, All, or Automatically</title>
+<meta name="description" content="Delete one screenshot, all of them at once, or the ones in Photos, then empty the Trash so they're really gone. Plus ways to clear old ones automatically.">
+<link rel="canonical" href="https://hopshot.xyz/how-to-delete-screenshots-on-mac/">
+<meta name="theme-color" content="#FF6B2C">
+<meta property="og:title" content="How to Delete Screenshots on Mac: One, All, or Automatically">
+<meta property="og:description" content="Delete one screenshot, all of them at once, or the ones in Photos, then empty the Trash so they're really gone. Plus ways to clear old ones automatically.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hopshot.xyz/how-to-delete-screenshots-on-mac/">
+<meta property="og:image" content="https://hopshot.xyz/og/how-to-delete-screenshots-on-mac.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hopshot card: How to delete screenshots on Mac. One, all of them at once, or automatically, then make sure they're really gone.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@mayankharsani">
+<meta name="twitter:image:alt" content="Hopshot card: How to delete screenshots on Mac. One, all of them at once, or automatically, then make sure they're really gone.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2324242A'/%3E%3Cstop offset='1' stop-color='%23121216'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0' y='0' width='1024' height='1024' rx='224' fill='url(%23g)'/%3E%3Crect x='2' y='2' width='1020' height='1020' rx='222' fill='none' stroke='%23FFFFFF' stroke-opacity='0.08' stroke-width='4'/%3E%3Cg transform='translate(80 80) scale(13.5)'%3E%3Cpath d='M10 28V16a6 6 0 0 1 6-6h12' fill='none' stroke='%23FFFFFF' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M54 36v12a6 6 0 0 1-6 6H36' fill='none' stroke='%23FFFFFF' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='37' y='6' width='21' height='21' rx='5' fill='%23FF6B2C' transform='rotate(14 47.5 16.5)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "How to delete screenshots on Mac: one, all at once, or automatically", "description": "Delete one screenshot, all of them at once, or the ones in Photos, then empty the Trash so they're really gone. Plus ways to clear old ones automatically.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Mayank Harsani"}, "publisher": {"@type": "Organization", "name": "Hopshot", "url": "https://hopshot.xyz/"}, "mainEntityOfPage": "https://hopshot.xyz/how-to-delete-screenshots-on-mac/", "image": "https://hopshot.xyz/og/how-to-delete-screenshots-on-mac.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I delete all screenshots on my Mac at once?", "acceptedAnswer": {"@type": "Answer", "text": "In Finder, type kMDItemIsScreenCapture:1 in the search field and choose This Mac. Every screenshot on the Mac is listed, wherever it is. Press ⌘ A to select them all, then ⌘ Delete to move them to the Trash, and empty the Trash."}}, {"@type": "Question", "name": "Where do deleted screenshots go on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "To the Trash in the Dock. They stay there until you empty it, or for 30 days if \"Remove items from the Trash after 30 days\" is on in Finder Settings → Advanced. To get one back, open the Trash, Control-click it and choose Put Back."}}, {"@type": "Question", "name": "Does deleting a screenshot on my Mac delete it from iCloud?", "acceptedAnswer": {"@type": "Answer", "text": "If Desktop & Documents Folders is on in iCloud Drive, yes: your Desktop lives in iCloud Drive, so deleting a screenshot there removes it from your other devices too. iCloud.com keeps deleted iCloud Drive files in Recently Deleted for 30 days. Screenshots in a folder outside Desktop and Documents are not affected."}}, {"@type": "Question", "name": "How do I remove screenshots from my Mac home screen?", "acceptedAnswer": {"@type": "Answer", "text": "The Mac \"home screen\" is the Desktop. Click a screenshot and press ⌘ Delete, or drag a box around several and press ⌘ Delete. To tidy them without deleting, click the Desktop and choose View → Use Stacks."}}, {"@type": "Question", "name": "Can Mac screenshots delete themselves automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Not with a built-in setting. You can schedule a cleanup yourself (a Terminal command, a Shortcuts folder automation on macOS Tahoe 26 or later, or a rules app such as Hazel), send screenshots to the clipboard so no file is made, or use a screenshot app such as Hopshot that deletes them after an hour, a day or a week."}}, {"@type": "Question", "name": "Why can't I delete a screenshot on my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the file is open in another app (quit Preview or the app using it), or it's locked (select it, press ⌘ I and untick Locked). If the screenshot is on a network or external drive, macOS may say it will be deleted immediately instead of going to the Trash."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hopshot", "item": "https://hopshot.xyz/"}, {"@type": "ListItem", "position": 2, "name": "How to delete screenshots on Mac", "item": "https://hopshot.xyz/how-to-delete-screenshots-on-mac/"}]}
+</script>
+<style>.tbl{overflow-x:auto;margin:0 0 18px}.tbl table{border-collapse:collapse;width:100%;font-size:16px}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}.tbl th{background:var(--bg-2);font-weight:700}.tbl kbd{font-size:.78em}</style>
+<!-- Google Analytics 4. Marketing pages only: never add this to app.hopshot.xyz, whose viewer
+     carries decryption keys in the URL fragment (CLAUDE.md rule 1). No ads features; no cookies
+     in the EEA, UK or Switzerland. See privacy.html. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KK27FZL7N2"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('js',new Date());
+gtag('config','G-KK27FZL7N2',{allow_google_signals:false,allow_ad_personalization_signals:false});
+// One event for every download button, so we can see which page and which button sends people.
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.js-buy-sync,a[href*="app.hopshot.xyz/download"],a[href*="downloads.hopshot.xyz"]');if(!a)return;var s=a.closest('[id]');gtag('event','download_click',{link_location:s?s.id:'page',link_text:(a.textContent||'').trim().slice(0,40)});},true);
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><span class="mark"></span>Hopshot</a>
+  <span class="sp"></span>
+  <a class="nl" href="/blog/">Blog</a>
+  <a class="nl" href="/#pricing">Pricing</a>
+  <a class="btn" href="https://app.hopshot.xyz/download">Get Hopshot</a>
+</div></header>
+<main><article class="narrow">
+<p class="crumb"><a href="/">Hopshot</a> › How to delete screenshots on Mac</p>
+<h1>How to delete screenshots on Mac: one, all at once, or automatically</h1>
+<p class="meta">By Mayank Harsani, maker of Hopshot · Updated 29 November 2026</p>
+
+<p class="lead">To delete a screenshot on a Mac, click it on the Desktop and press <kbd>⌘</kbd>&nbsp;<kbd>Delete</kbd>. It moves to the Trash; empty the Trash to delete it for good. To delete <em>every</em> screenshot at once, search Finder for <code>kMDItemIsScreenCapture:1</code>, select all and press <kbd>⌘</kbd>&nbsp;<kbd>Delete</kbd>.</p>
+
+<p>Below: deleting one or a few, deleting all of them wherever they are, iPhone screenshots in the Photos app, making sure they're really gone (Trash and iCloud), what to do when one won't delete, and how to stop them piling up again. Everything here uses tools already on your Mac.</p>
+
+<h2 id="one">Delete one screenshot, or a few</h2>
+<ol>
+<li>Click the screenshot on the Desktop (or in its folder). To pick several, hold <kbd>⌘</kbd> and click each one, or drag a box around them.</li>
+<li>Press <kbd>⌘</kbd>&nbsp;<kbd>Delete</kbd>, or drag them onto the Trash in the Dock. You can also Control-click and choose <strong>Move to Trash</strong>.</li>
+<li>To skip the Trash, hold <kbd>Option</kbd> and choose File → <strong>Delete Immediately…</strong> (or press <kbd>Option</kbd>&nbsp;<kbd>⌘</kbd>&nbsp;<kbd>Delete</kbd>). macOS asks you to confirm, and it can't be undone.</li>
+</ol>
+<p>Made a mistake? Press <kbd>⌘</kbd>&nbsp;<kbd>Z</kbd> straight away to put it back, or open the Trash, Control-click the file and choose <strong>Put Back</strong>.</p>
+
+<h2 id="all">Delete all screenshots at once</h2>
+<p>Screenshots end up in more places than the Desktop: a folder you picked once, Downloads, a project folder. macOS tags every screenshot it takes, so one Finder search finds them all, whatever they're called.</p>
+<ol>
+<li>Open a Finder window and click the search field (or press <kbd>⌘</kbd>&nbsp;<kbd>F</kbd>).</li>
+<li>Type <code>kMDItemIsScreenCapture:1</code> and press <kbd>Return</kbd>. Choose <strong>This Mac</strong> above the results.</li>
+<li>Check what's there. To keep only the older ones in view, choose View → Sort By → <strong>Date Created</strong>.</li>
+<li>Press <kbd>⌘</kbd>&nbsp;<kbd>A</kbd> to select all (or select a range), then <kbd>⌘</kbd>&nbsp;<kbd>Delete</kbd> to move them to the Trash.</li>
+<li>Empty the Trash (see <a href="#really-gone">below</a>).</li>
+</ol>
+<p><strong>Keep the search for next time.</strong> Click <strong>Save</strong> under the search field, name it "All screenshots" and tick <strong>Add To Sidebar</strong>. That Smart Folder is always up to date, so a monthly clean-up takes a few seconds.</p>
+<p>Prefer Terminal? This counts the screenshots Spotlight knows about, and the second line lists them:</p>
+<pre><code>mdfind "kMDItemIsScreenCapture == 1" | wc -l
+mdfind "kMDItemIsScreenCapture == 1"</code></pre>
+<p>Screen recordings are separate: search Finder for "Screen Recording", the start of their file names.</p>
+
+<h2 id="desktop">Delete screenshots from the Desktop</h2>
+<p>If the Desktop is a wall of screenshots (some people call it the Mac's home screen), group them first:</p>
+<ol>
+<li>Click the Desktop, then choose View → <strong>Use Stacks</strong> (or press <kbd>Control</kbd>&nbsp;<kbd>⌘</kbd>&nbsp;<kbd>0</kbd>). Files are grouped by kind, so screenshots collect in one pile.</li>
+<li>Click the stack to open it, then drag a box around the screenshots you don't need, or <kbd>⌘</kbd>-click them.</li>
+<li>Press <kbd>⌘</kbd>&nbsp;<kbd>Delete</kbd>.</li>
+</ol>
+<p>Stacks also keep the Desktop tidy on their own. They don't delete anything, though, so the files still use space and, if your Desktop is in iCloud, iCloud storage.</p>
+
+<h2 id="photos">Delete iPhone screenshots in the Photos app</h2>
+<p>Screenshots you take <em>on a Mac</em> are files, not photos. But if iCloud Photos is on, screenshots from your iPhone or iPad show up in Photos on your Mac, and Photos sorts them for you:</p>
+<ol>
+<li>Open Photos and click <strong>Screenshots</strong> under <strong>Media Types</strong> in the sidebar. If you don't see it, hold the pointer over Media Types and click the arrow.</li>
+<li>Press <kbd>⌘</kbd>&nbsp;<kbd>A</kbd> to select them all, or <kbd>⌘</kbd>-click the ones to remove.</li>
+<li>Press <kbd>Delete</kbd> and confirm.</li>
+</ol>
+<p>Deleted items go to <strong>Recently Deleted</strong> (under Utilities in the sidebar) and are removed for good after 30 days, or sooner if you delete them there. With iCloud Photos on, deleting a screenshot on the Mac also deletes it on your iPhone and other devices.</p>
+
+<h2 id="really-gone">Make sure they're really gone: Trash and iCloud</h2>
+<ul>
+<li><strong>Empty the Trash.</strong> In Finder, choose Finder → <strong>Empty Trash</strong>, or press <kbd>Shift</kbd>&nbsp;<kbd>⌘</kbd>&nbsp;<kbd>Delete</kbd>. Until you do, deleted screenshots still take up space.</li>
+<li><strong>Or let the Trash empty itself.</strong> Finder → Settings → Advanced → tick <strong>Remove items from the Trash after 30 days</strong>.</li>
+<li><strong>Check iCloud Drive.</strong> If Desktop &amp; Documents Folders is on in iCloud Drive, your Desktop is stored in iCloud. Deleting a screenshot removes it from your other Macs as well, and iCloud.com keeps it in iCloud Drive's Recently Deleted for 30 days. Delete it there too if you want it gone now.</li>
+</ul>
+
+<h2 id="cant-delete">Can't delete a screenshot?</h2>
+<ul>
+<li><strong>"The operation can't be completed because the item is in use."</strong> The screenshot is open somewhere. Quit Preview, Markup or whichever app has it, then try again.</li>
+<li><strong>It's locked.</strong> Select it, press <kbd>⌘</kbd>&nbsp;<kbd>I</kbd> and untick <strong>Locked</strong>.</li>
+<li><strong>"This item will be deleted immediately."</strong> It's on an external or network drive with no Trash. Fine to confirm if you meant it.</li>
+<li><strong>It keeps coming back.</strong> Another device is syncing it. With Desktop &amp; Documents in iCloud, delete it once and let iCloud catch up; for Photos, check you deleted it from the library, not just an album.</li>
+</ul>
+
+<h2 id="automatically">Delete old screenshots automatically</h2>
+<p>macOS has no "delete screenshots after a week" setting. These are the ways to get close, simplest first.</p>
+<div class="tbl"><table>
+<thead><tr><th>Method</th><th>How</th><th>The catch</th></tr></thead>
+<tbody>
+<tr><td>A monthly Smart Folder sweep</td><td>The "All screenshots" Smart Folder <a href="#all">above</a>, plus a calendar reminder</td><td>You still have to do it</td></tr>
+<tr><td>A Terminal command</td><td>List, then delete, screenshots older than 7 days (below)</td><td>Skips the Trash; easy to delete a keeper</td></tr>
+<tr><td>A Shortcuts automation</td><td>On macOS Tahoe 26 and later, Shortcuts can run automations at a set time or when files are added to a folder</td><td>You build the filtering yourself</td></tr>
+<tr><td>A rules app</td><td>Hazel (paid) can move files to the Trash that match "Screenshot" and are older than a set age</td><td>Paid, and one more thing to set up</td></tr>
+<tr><td>Don't make files at all</td><td>Send screenshots to the clipboard (next section), or use a shelf app</td><td>No file to find later, unless you keep one</td></tr>
+</tbody></table></div>
+<p>This lists screenshots on the Desktop older than 7 days, then deletes them. The second line skips the Trash, so check the list first. Terminal may ask for permission to access your Desktop folder.</p>
+<pre><code>find ~/Desktop -maxdepth 1 -iname "screen*shot*" -mtime +7 -print
+find ~/Desktop -maxdepth 1 -iname "screen*shot*" -mtime +7 -delete</code></pre>
+<p>The pattern matches both "Screenshot …" (current macOS) and "Screen Shot …" (older versions). If your Mac uses another language, screenshots have a different name; check one and change the pattern.</p>
+
+<h2 id="stop">Stop screenshots piling up again</h2>
+<ul>
+<li><strong>Copy instead of save.</strong> Add <kbd>Control</kbd> to any shortcut (<kbd>⌘</kbd>&nbsp;<kbd>Control</kbd>&nbsp;<kbd>Shift</kbd>&nbsp;<kbd>4</kbd>) and the screenshot goes to the clipboard only. Or make that the default: press <kbd>⌘</kbd>&nbsp;<kbd>Shift</kbd>&nbsp;<kbd>5</kbd> → <strong>Options</strong> → Save to → <strong>Clipboard</strong>.</li>
+<li><strong>Give them their own folder</strong>, so the Desktop stays clear and the clean-up is one folder. How to change it: <a href="/where-do-screenshots-go-on-mac/">where screenshots go on Mac, and how to change the folder</a>.</li>
+<li><strong>Keep them out of iCloud.</strong> A folder outside Desktop and Documents isn't synced by Desktop &amp; Documents Folders.</li>
+</ul>
+<p>New to the shortcuts? <a href="/how-to-screenshot-on-mac/">Every way to screenshot on a Mac</a>, including the Control (clipboard) versions.</p>
+
+<section class="cta" id="download">
+<h2>Hopshot: screenshots that delete themselves</h2>
+<p>Hopshot is a small screenshot app I make for Mac and Windows. Press <kbd>⌘</kbd>&nbsp;<kbd>Shift</kbd>&nbsp;<kbd>2</kbd>, select an area, and the screenshot lands on a floating shelf at the edge of your screen instead of the Desktop. It's on the clipboard too, so <kbd>⌘</kbd>&nbsp;<kbd>V</kbd> works straight away.</p>
+<video poster="/demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Hopshot demo: capture an area, then drag it from the shelf into a chat"><source src="/demo.webm" type="video/webm"><source src="/demo.mp4" type="video/mp4"></video>
+<ul><li><strong>Cleans up after itself:</strong> screenshots on the shelf delete themselves after an hour, a day or a week, your choice. Nothing to sweep up.</li><li><strong>Keep what matters:</strong> 📌 pin a screenshot so it stays (3 pins on the free plan), or use Save as… to keep a file.</li><li><strong>Drag into anything:</strong> Slack, Gmail, Google Docs, ChatGPT or any upload box. If a drop fails, it's still on the shelf.</li><li><strong>On your phone:</strong> scan a QR code and the screenshot opens in your phone's browser.</li><li><strong>Windows too:</strong> the same app runs on Windows 10 and 11.</li></ul>
+<a class="btn btn-lg" href="https://app.hopshot.xyz/download?ref=seo-how-to-delete-screenshots-on-mac">Download free <span aria-hidden="true">→</span></a>
+<p class="note">Free: 10 captures a day · Unlimited: $10 once · 14-day refund · Windows 10/11 and macOS 13+</p>
+</section>
+<p><strong>When the built-in tools are enough:</strong> if you take a few screenshots a week and keep most of them, a monthly sweep with the Smart Folder above is all you need. Hopshot helps when most screenshots are throwaway: paste, send or drop into a chat, then forget. It has no annotation or screen recording.</p>
+
+<section class="faq"><h2>FAQ</h2>
+<details><summary>How do I delete all screenshots on my Mac at once?</summary><p>In Finder, type <code>kMDItemIsScreenCapture:1</code> in the search field and choose <strong>This Mac</strong>. Every screenshot on the Mac is listed, wherever it is. Press <kbd>⌘</kbd>&nbsp;<kbd>A</kbd> to select them all, then <kbd>⌘</kbd>&nbsp;<kbd>Delete</kbd> to move them to the Trash, and empty the Trash.</p></details>
+<details><summary>Where do deleted screenshots go on a Mac?</summary><p>To the Trash in the Dock. They stay there until you empty it, or for 30 days if <strong>Remove items from the Trash after 30 days</strong> is on in Finder → Settings → Advanced. To get one back, open the Trash, Control-click it and choose <strong>Put Back</strong>.</p></details>
+<details><summary>Does deleting a screenshot on my Mac delete it from iCloud?</summary><p>If <strong>Desktop &amp; Documents Folders</strong> is on in iCloud Drive, yes: your Desktop lives in iCloud Drive, so deleting a screenshot there removes it from your other devices too. iCloud.com keeps deleted iCloud Drive files in Recently Deleted for 30 days. Screenshots in a folder outside Desktop and Documents are not affected.</p></details>
+<details><summary>How do I remove screenshots from my Mac home screen?</summary><p>The Mac "home screen" is the Desktop. Click a screenshot and press <kbd>⌘</kbd>&nbsp;<kbd>Delete</kbd>, or drag a box around several and press <kbd>⌘</kbd>&nbsp;<kbd>Delete</kbd>. To tidy them without deleting, click the Desktop and choose View → Use Stacks.</p></details>
+<details><summary>Can Mac screenshots delete themselves automatically?</summary><p>Not with a built-in setting. You can schedule a cleanup yourself (a Terminal command, a Shortcuts folder automation on macOS Tahoe 26 or later, or a rules app such as Hazel), send screenshots to the clipboard so no file is made, or use a screenshot app such as Hopshot that deletes them after an hour, a day or a week.</p></details>
+<details><summary>Why can't I delete a screenshot on my Mac?</summary><p>Usually the file is open in another app (quit Preview or the app using it), or it's locked (select it, press <kbd>⌘</kbd>&nbsp;<kbd>I</kbd> and untick <strong>Locked</strong>). If the screenshot is on a network or external drive, macOS may say it will be deleted immediately instead of going to the Trash.</p></details>
+</section>
+
+<section class="related"><h2>Related</h2><ul class="posts">
+<li><a class="t" href="/where-do-screenshots-go-on-mac/">Where do screenshots go on Mac? Find them, move them, stop the pile-up</a><p>Where the Mac saves screenshots, how to change the folder, and how to find a missing one.</p></li>
+<li><a class="t" href="/how-to-screenshot-on-mac/">How to screenshot on Mac: every shortcut, on any macOS version</a><p>Every shortcut, including the clipboard versions that save no file.</p></li>
+<li><a class="t" href="/screenshot-not-working-on-mac/">Mac screenshot not working? Fix it by what you see</a><p>Fixes organised by symptom, from a dead shortcut to black screenshots.</p></li>
+</ul></section>
+</article></main>
+<footer><div class="wrap">
+  <a class="logo" href="/"><span class="mark"></span>Hopshot</a>
+  <span>Screenshots that clean up after themselves. For Windows and Mac.</span>
+  <nav class="fnav" aria-label="Guides"><a href="/blog/">Blog</a><a href="/snipping-tool-for-mac/">Snipping Tool for Mac</a><a href="/how-to-screenshot-on-mac/">Screenshot on Mac</a><a href="/how-to-screenshot-on-windows/">Screenshot on Windows</a><a href="/where-do-screenshots-go-on-mac/">Where Mac screenshots go</a><a href="/screenshot-not-working-on-mac/">Mac screenshot not working</a><a href="/cleanshot-x-for-windows/">CleanShot X for Windows</a><a href="/hopshot-vs-cleanshot-x/">Hopshot vs CleanShot X</a><a href="/#faq">FAQ</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></nav>
+</div></footer>
+</body>
+</html>
