@@ -105,5 +105,13 @@
     "sub": "From a PC or a Mac, with no cable and no email.",
     "path": "/blog",
     "visual": "shelf"
+  },
+  "how-to-delete-screenshots-on-mac": {
+    "page": "how-to-delete-screenshots-on-mac/index.html",
+    "kicker": "Mac guide",
+    "headline": "How to delete screenshots on Mac",
+    "sub": "One, all of them at once, or automatically. Then make sure they're really gone.",
+    "path": "/how-to-delete-screenshots-on-mac",
+    "visual": [["Cmd", "Delete"], ["Shift", "Cmd", "Delete"]]
   }
 }
