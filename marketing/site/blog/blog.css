@@ -75,3 +75,6 @@ footer .sp{flex:1}
 @media (max-width:640px){body{font-size:17px}.lead{font-size:18px}.cta{padding:22px 18px}header.top .nl{display:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 footer .fnav{display:flex;flex-wrap:wrap;gap:10px 24px;width:100%}
+/* Tables on phones: tighter cells and smaller key caps so shortcut chords fit at 360-390px. The extra `table` keeps these above each page's inline .tbl rules. */
+@media (max-width:480px){.tbl table th,.tbl table td{padding:8px 6px;font-size:15px}.tbl table kbd{padding:.15em .3em;font-size:.74em}.tbl table code{overflow-wrap:anywhere}.tbl small{display:block;color:var(--ink-2)}}
+@media (max-width:375px){.tbl table th,.tbl table td{padding:7px 4px;font-size:14px}.tbl table kbd{padding:.12em .25em}}
