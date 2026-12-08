@@ -101,8 +101,8 @@
   "send-screenshot-computer-to-phone": {
     "page": "blog/send-screenshot-computer-to-phone/index.html",
     "kicker": "Phone",
-    "headline": "Send a screenshot from your computer to your phone",
-    "sub": "From a PC or a Mac, with no cable and no email.",
+    "headline": "Transfer photos and screenshots from a PC to your iPhone",
+    "sub": "Apple Devices, iCloud, Phone Link, LocalSend, and the quick way for one screenshot.",
     "path": "/blog",
     "visual": "shelf"
   },
