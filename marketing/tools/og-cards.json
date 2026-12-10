@@ -113,5 +113,13 @@
     "sub": "One, all of them at once, or automatically. Then make sure they're really gone.",
     "path": "/how-to-delete-screenshots-on-mac",
     "visual": [["Cmd", "Delete"], ["Shift", "Cmd", "Delete"]]
+  },
+  "transfer-photos-from-iphone-to-pc": {
+    "page": "transfer-photos-from-iphone-to-pc/index.html",
+    "kicker": "Windows + iPhone",
+    "headline": "Transfer photos from iPhone to PC",
+    "sub": "Six free ways for Windows 11 and 10: a cable, iCloud or wirelessly.",
+    "path": "/transfer-photos-from-iphone-to-pc",
+    "visual": "shelf"
   }
 }
