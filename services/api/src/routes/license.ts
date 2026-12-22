@@ -7,7 +7,6 @@ import { sha256Hex, timingSafeEqual } from "../lib/ids.ts";
 import {
   claimDeviceSlot,
   computerLimit,
-  createClaim,
   deviceStatus,
   licenseById,
   licenseForEmail,
@@ -18,7 +17,6 @@ import {
   RESTORE_TTL_MS,
 } from "../lib/license.ts";
 import { clientIp, hashIp } from "../lib/ratelimit.ts";
-import { createCheckout, type Purchasable } from "../lib/stripe.ts";
 
 /**
  * Buying, claiming and restoring (PRD F8, ARCHITECTURE §7.5).
@@ -29,41 +27,13 @@ import { createCheckout, type Purchasable } from "../lib/stripe.ts";
  */
 export const license = new Hono<{ Bindings: Env }>();
 
-/** Where the browser lands after checkout. */
-function webOrigin(env: Env): string {
-  return (env as { WEB_ORIGIN?: string }).WEB_ORIGIN ?? "https://hopshot.xyz";
-}
-
-function isPurchasable(value: string): value is Purchasable {
-  // One plan (PRD §7). `lifetime` remains a licence *state* but is not for sale, so a
-  // request for it is a 400 rather than a checkout nobody should be able to reach.
-  return value === "bundle";
-}
-
-/**
- * `POST /license/buy/{lifetime|bundle}` — start a purchase (PRD F8.2).
- *
- * Returns the Checkout URL for the app to open in the browser, and the claim to poll.
- */
-license.post("/buy/:plan", async (c) => {
-  const plan = c.req.param("plan");
-  if (!isPurchasable(plan)) return fail(c, "bad_request", "That isn't something you can buy.");
-
-  const installId = c.req.header("X-Hopshot-Install");
-  if (!installId) return fail(c, "bad_request", "This request is missing its install id.");
-
-  try {
-    const claim = await createClaim(c.env, installId, plan);
-    // Where the buyer is, from Cloudflare (the app calls this from the buyer's own machine).
-    const country = (c.req.raw as { cf?: { country?: string } }).cf?.country ?? null;
-    const session = await createCheckout(c.env, plan, claim, webOrigin(c.env), country);
-
-    return c.json({ claim, url: session.url }, 201);
-  } catch (error) {
-    console.warn("could not start checkout", error);
-    return fail(c, "server_error", "Checkout couldn't be opened. Try again shortly.");
-  }
-});
+/** `POST /license/buy/{plan}`: retired. */
+license.post("/buy/:plan", (c) =>
+  // Hopshot is free and open source (Dec 2026): there is nothing to buy. Older builds
+  // still call this from their Unlock button, so they get a clear answer instead of a
+  // checkout.
+  fail(c, "gone", "Hopshot is free now. Everything is already unlocked."),
+);
 
 /**
  * `GET /license/claims/{claim}` — what the app polls while the browser is in Checkout.

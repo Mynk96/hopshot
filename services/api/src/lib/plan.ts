@@ -1,7 +1,5 @@
 import { limits, type PlanName, type Ttl } from "shared";
 
-import { planForDeviceToken } from "./license.ts";
-
 /**
  * Which plan a request is acting under, and what that plan allows (ARCHITECTURE §4, §7.9).
  *
@@ -24,11 +22,12 @@ export type PlanLimits = {
  * revoked — is `expired`, which is the Free plan (docs/designs/free-plan.md): `limitsFor`
  * gives it the `free` caps and `vaultLimitsFor` gives it no vault.
  */
-export async function resolvePlan(request: Request, env: Env): Promise<PlanName> {
-  const token = request.headers.get("X-Hopshot-License");
-  if (token) return planForDeviceToken(env, token);
-
-  return "expired";
+export async function resolvePlan(_request: Request, _env: Env): Promise<PlanName> {
+  // Hopshot is free and open source (Dec 2026): every install gets the full app, paid
+  // or not. Abuse is bounded by the per-IP and per-vault caps in config/limits.json, not
+  // by a licence. The licence tables stay so existing tokens keep working, but nothing
+  // here reads them any more.
+  return "sync";
 }
 
 /**
@@ -50,22 +49,13 @@ export async function planForVault(env: Env, vaultId: string): Promise<PlanName>
   // No vault means nothing to authorise; callers have already 401'd on the token by here.
   if (!row) return "expired";
 
-  /*
-   * The `trial:` prefix is still stripped alongside `install:`. Vaults created before the
-   * trial was removed carry `owner = "trial:{installId}"` in production D1, and dropping
-   * that case would orphan them — their owner would stop resolving and a paying customer
-   * would lose phone sync on a vault they still own.
-   */
-  const installId = row.owner.replace(/^(trial|install):/, "");
-
-  return planForInstall(env, installId);
+  // Every vault gets the full plan now that Hopshot is free (see `resolvePlan`).
+  return "sync";
 }
 
 /**
- * The plan an install holds by licence.
- *
- * Keyed on `install_id` rather than a token because the caller here is a *phone*, which has
- * neither the licence token nor the install id — only the vault it belongs to.
+ * The plan an install held by licence. Unused since Hopshot became free (see
+ * `resolvePlan`); kept for reading old licences, e.g. for refunds.
  */
 export async function planForInstall(env: Env, installId: string): Promise<PlanName> {
   const row = await env.DB.prepare(

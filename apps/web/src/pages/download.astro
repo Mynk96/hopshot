@@ -1,9 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import { limits } from "shared";
-
-// The one price (config/limits.json), shared with the app and the release notes.
-const price = limits.pricing.display;
 import EmailSignup from "../components/EmailSignup.astro";
 // The version comes from the file that names the installer, so the two can never disagree.
 // Keeping a second copy here is what made this button 404 in the first place; CI now runs
@@ -25,8 +21,7 @@ import tauriConf from "../../../desktop/src-tauri/tauri.conf.json";
 const version = tauriConf.version;
 
 /*
- * Served from our own R2 bucket, not GitHub Releases: this repo is private, and private
- * release assets 404 for anyone without a token. The filenames are Tauri's own bundle
+ * Served from our own R2 bucket, not GitHub Releases. The filenames are Tauri's own bundle
  * naming, so the workflow does not get to choose them and these strings have to match byte
  * for byte.
  */
@@ -38,16 +33,15 @@ const macInstaller = `${base}/Hopshot_${version}_universal.dmg`;
 
 <Base
   title="Download Hopshot for Windows and Mac"
-  description={`Hopshot for Windows and macOS. ${price} once, everything included, 14-day refund.`}
+  description="Hopshot for Windows and macOS. Free and open source, with everything included."
 >
   <main class="mx-auto flex max-w-2xl flex-col gap-10 px-6 py-16">
     <header class="flex flex-col gap-3">
       <h1 class="text-display">Download Hopshot</h1>
       <p class="text-body text-text-2">
-        Free to use: {limits.free.capturesPerDay} screenshots and {limits.free.dropsPerDay}{" "}
-        phone sends a day. Unlimited, with a paired phone, is {price} once, from inside the app;
-        it unlocks itself the moment you pay.
-        No account, no licence key, and a 14-day refund if it isn't for you.
+        Hopshot is free and open source. Everything is included: unlimited screenshots, a
+        paired phone and as many computers as you like. No account, no licence key, nothing to
+        pay.
       </p>
     </header>
 
@@ -113,7 +107,7 @@ const macInstaller = `${base}/Hopshot_${version}_universal.dmg`;
         <kbd class="rounded border px-1.5 py-0.5 text-caption" style="border-color: var(--border); font-family: var(--mono)">2</kbd>
         on a Mac) to capture, then drag the result straight into any app or browser tab.
       </p>
-      <a class="text-body" style="color: var(--accent-text)" href="/pricing">See pricing →</a>
+      <a class="text-body" style="color: var(--accent-text)" href="https://github.com/Mynk96/hopshot">Source code on GitHub →</a>
     </section>
 
     <EmailSignup />

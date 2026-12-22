@@ -1,27 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
-import { limits } from "shared";
-
-// The one price (config/limits.json), shared with the app and the release notes.
-const price = limits.pricing.display;
 
 /*
  * Terms, including the acceptable-use and takedown sections PRD §9 asks for.
  *
- * These describe the licence and limits the code actually enforces — one computer on
- * Lifetime, three with Sync, the daily send caps, the expiry windows — so they stay true as
- * long as config/limits.json is the single source of those numbers.
+ * Hopshot is free and open source (Dec 2026). These terms cover the hosted sharing service
+ * (phone sends and pairing), which is what still needs rules. The code itself is under the
+ * MIT licence in the repository.
  *
- * Not written by a lawyer. They are honest and specific, which is the useful part, but the
- * seller is India-based taking international payments, and that combination has real
- * requirements around invoicing, GST and export of services. Have them reviewed before
- * relying on them.
+ * Not written by a lawyer.
  */
 
-const updated = "12 November 2026";
+const updated = "22 December 2026";
 ---
 
-<Base title="Terms — Hopshot" description="The terms of using and buying Hopshot.">
+<Base title="Terms — Hopshot" description="The terms of using Hopshot.">
   <main class="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-16">
     <header class="flex flex-col gap-2">
       <h1 class="text-display">Terms</h1>
@@ -29,13 +22,12 @@ const updated = "12 November 2026";
     </header>
 
     <section class="flex flex-col gap-3">
-      <h2 class="text-heading">Buying</h2>
+      <h2 class="text-heading">Hopshot is free</h2>
       <p class="text-body text-text-2">
-        Hopshot is free to download and free to use on the Free plan:{" "}
-        {limits.free.capturesPerDay} screenshots and {limits.free.dropsPerDay} sends to your
-        phone a day, with no paired phone. Unlocking it is {price} once and lifts those limits.
-        If you refund, Hopshot returns to the Free plan at its next check; anything already on
-        your shelf stays readable and draggable until it expires on its own.
+        Hopshot is free to download and use, with every feature included. It is open source:
+        the code is on <a href="https://github.com/Mynk96/hopshot" style="color: var(--accent-text)">GitHub</a> under the
+        MIT licence. There is nothing to buy. If you bought a licence before Hopshot became
+        free and want a refund, email us.
       </p>
     </section>
 
@@ -50,40 +42,12 @@ const updated = "12 November 2026";
     </section>
 
     <section class="flex flex-col gap-3">
-      <h2 class="text-heading">What you're buying</h2>
+      <h2 class="text-heading">Fair use of the sharing service</h2>
       <p class="text-body text-text-2">
-        A one-time licence to use Hopshot, tied to the email you buy with. There is no licence
-        key. You may install it on:
-      </p>
-      <ul class="flex flex-col gap-1.5 pl-5 text-body text-text-2" style="list-style: disc">
-        <li><strong>Lifetime:</strong> one computer at a time. You can move it whenever you like.</li>
-        <li><strong>Lifetime + Sync:</strong> up to three computers and three phones while Sync is active.</li>
-      </ul>
-      <p class="text-body text-text-2">
-        A computer you have not used for 30 days frees its slot automatically. If Sync lapses,
-        the computer you used most recently keeps working and you choose where the licence
-        runs.
-      </p>
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="text-heading">Sync</h2>
-      <p class="text-body text-text-2">
-        Sync is included in the purchase and does not expire. There is no subscription, no
-        renewal and no card kept on file. Fair-use limits apply so one account cannot run up
-        unbounded storage: up to 500 synced items a day and 1 GB held at a time, with items
-        expiring after 1 hour, 24 hours or 7 days as you choose.
-      </p>
-      <p class="text-body text-text-2">
-        Sync has fair-use limits so one account cannot exhaust the service: 200 share links a
-        day and 500 synced items a day. Lifetime without Sync has 10 share links a day.
-      </p>
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="text-heading">Refunds</h2>
-      <p class="text-body text-text-2">
-        14 days, no questions. Email us and we'll refund you. A refund ends the licence. If you're a consumer in the EU or UK, your statutory rights are unaffected.
+        Sending to your phone and phone pairing run on our servers, so fair-use limits apply
+        to keep the service up for everyone: a daily cap on share links and synced items per
+        computer and per network, and items that expire after 1 hour, 24 hours or 7 days as
+        you choose.
       </p>
     </section>
 
@@ -95,7 +59,7 @@ const updated = "12 November 2026";
         <li>share sexual content involving minors, under any circumstances</li>
         <li>harass, impersonate or dox anyone</li>
         <li>distribute malware, or phishing pages and material</li>
-        <li>circumvent the plan limits, or resell access to the service</li>
+        <li>circumvent the fair-use limits, or resell access to the service</li>
       </ul>
       <p class="text-body text-text-2">
         Because shared files are encrypted on your device, we cannot inspect them — so this
@@ -123,7 +87,7 @@ const updated = "12 November 2026";
         anything. Keep your own copies of anything that matters.
       </p>
       <p class="text-body text-text-2">
-        To the extent the law allows, our liability is limited to what you paid.
+        To the extent the law allows, we are not liable for any loss from using Hopshot.
       </p>
     </section>
 
@@ -131,8 +95,7 @@ const updated = "12 November 2026";
       <h2 class="text-heading">Changes</h2>
       <p class="text-body text-text-2">
         If these terms change in a way that affects you, we'll say so in the app rather than
-        quietly editing this page. Prices can change for new purchases; a licence you have
-        already bought is not re-priced.
+        quietly editing this page.
       </p>
     </section>
 

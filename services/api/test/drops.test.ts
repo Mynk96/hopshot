@@ -2,7 +2,6 @@ import { env, createExecutionContext, waitOnExecutionContext } from "cloudflare:
 import { beforeEach, describe, expect, it } from "vitest";
 import { limits } from "shared";
 import worker from "../src/index.ts";
-import { claimDeviceSlot, recordPurchase } from "../src/lib/license.ts";
 import { applyMigrations, freshId, post, send, licenseInstall } from "./helpers.ts";
 
 /**
@@ -79,34 +78,6 @@ describe("POST /v1/drops/:id", () => {
   });
 
   /** A Lifetime-only buyer must not get Sync's longer links (config/limits.json). */
-  it("refuses a Sync-only TTL on a Lifetime licence", async () => {
-    const licenseId = await recordPurchase(env, {
-      customerId: "cus_ttl",
-      email: "lifetime@example.com",
-      plan: "lifetime",
-      sessionId: "cs_ttl",
-      paymentIntentId: "pi_ttl",
-    });
-    const slot = await claimDeviceSlot(env, licenseId, "install-lifetime", "PC");
-    expect(slot.ok).toBe(true);
-    if (!slot.ok) return;
-
-    expect(limits.lifetime.dropTtlOptions).not.toContain("7d");
-
-    const response = await send(`/v1/drops/${freshId()}?ttl=7d`, {
-      method: "POST",
-      headers: {
-        // A different install, so the trial above does not apply.
-        "X-Hopshot-Install": "install-lifetime",
-        "X-Hopshot-License": slot.deviceToken,
-        "Content-Type": "application/octet-stream",
-        "CF-Connecting-IP": "203.0.113.5",
-      },
-      body: new Uint8Array([1]),
-    });
-    expect(response.status).toBe(403);
-  });
-
   it("stops at the daily cap with 429", async () => {
     const install = "install-cap";
     await licenseInstall(install);

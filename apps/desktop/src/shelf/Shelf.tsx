@@ -7,10 +7,9 @@ import { ItemCard } from "./ItemCard";
 import { MoreMenu } from "./MoreMenu";
 import { SendSheet } from "./SendSheet";
 import { FeedbackCard } from "./FeedbackCard";
-import { LockedBanner } from "./LockedBanner";
 import { useAutoHide } from "./useAutoHide";
 import { useShelfKeys } from "./useShelfKeys";
-import type { PlanState, ShelfItem, Toast } from "./types";
+import type { ShelfItem, Toast } from "./types";
 
 /**
  * The shelf (DESIGN S3, PRD F2) — the app's core screen.
@@ -39,11 +38,9 @@ export default function Shelf() {
   const [qrFor, setQrFor] = useState<string | null>(null);
   const [pinnedOpen, setPinnedOpen] = useState(false);
   /** Pay-first: without a licence capture is paused and the locked banner shows. */
-  const [plan, setPlan] = useState<PlanState | null>(null);
   /** ARCHITECTURE §7.10: the one-time "Is Hopshot useful?" card, and its measured height. */
   const [askFeedback, setAskFeedback] = useState(false);
   const [feedbackPx, setFeedbackPx] = useState(0);
-  const [lockedPx, setLockedPx] = useState(0);
 
   /** id → staged path promise, so a drag never waits on IPC. */
   const staged = useRef(new Map<string, Promise<{ path: string; icon: string }>>());
@@ -81,18 +78,6 @@ export default function Shelf() {
       });
   }, []);
 
-  const refreshPlan = useCallback(async () => {
-    try {
-      setPlan(await invoke<PlanState>("plan_state"));
-    } catch (error) {
-      console.error("could not read the plan state", error);
-    }
-  }, []);
-
-  useEffect(() => {
-    void refreshPlan();
-  }, [refreshPlan]);
-
   // Rust decides when the usefulness question is due; check on mount and each time the shelf
   // is shown, so it can appear on the day it becomes due without a restart.
   useEffect(() => {
@@ -120,21 +105,17 @@ export default function Shelf() {
         setTimeout(() => setHighlighted(null), 900);
       }),
       listen<Toast>("toast", (event) => flash(event.payload.text, event.payload.kind)),
-      // Emitted when capture is refused, and after a purchase unlocks the app.
-      listen("plan:changed", () => void refreshPlan()),
-      listen("license:changed", () => void refreshPlan()),
     ];
 
     return () => {
       for (const pending of subscriptions) void pending.then((off) => off());
     };
-  }, [refresh, flash, refreshPlan]);
+  }, [refresh, flash]);
 
   /** Grow the window to fit, capped at DESIGN S3's 80% of the screen. */
   useEffect(() => {
     const content =
       feedbackPx +
-      lockedPx +
       HEADER_PX +
       FOOTER_PX +
       LIST_PADDING_PX * 2 +
@@ -142,7 +123,7 @@ export default function Shelf() {
       Math.max(0, items.length - 1) * CARD_GAP_PX;
     const cap = Math.round(window.screen.availHeight * MAX_VIEWPORT_FRACTION);
     void invoke("resize_shelf", { height: Math.min(content, cap) });
-  }, [items.length, feedbackPx, lockedPx]);
+  }, [items.length, feedbackPx]);
 
   const hide = useCallback(() => void invoke("hide_shelf"), []);
 
@@ -330,14 +311,6 @@ export default function Shelf() {
         </IconButton>
       </header>
 
-      {plan?.plan === "expired" && plan.capturesLeft !== null && plan.capturesPerDay !== null && (
-        <LockedBanner
-          onHeight={setLockedPx}
-          capturesLeft={plan.capturesLeft}
-          capturesPerDay={plan.capturesPerDay}
-        />
-      )}
-
       {askFeedback && (
         <FeedbackCard
           onDone={() => setAskFeedback(false)}
@@ -374,14 +347,7 @@ export default function Shelf() {
 
       <Footer count={items.length} />
 
-      {qrFor && (
-        <SendSheet
-          itemId={qrFor}
-          free={plan?.plan === "expired"}
-          onClose={() => setQrFor(null)}
-          onToast={flash}
-        />
-      )}
+      {qrFor && <SendSheet itemId={qrFor} onClose={() => setQrFor(null)} onToast={flash} />}
 
       {menuItem && (
         <MoreMenu
@@ -532,7 +498,7 @@ function EmptyState() {
  * DESIGN S3 footer: the item count and the privacy line, which is the whole pitch.
  *
  * Plan-independent on purpose. It used to carry the trial countdown; with no trial there is
- * nothing plan-shaped left to say here; the locked state has its own banner above.
+ * nothing plan-shaped left to say here.
  *
  * The one thing it does carry is a pending update (ARCHITECTURE §9) — one quiet word, no
  * badge, no colour. Clicking opens Settings → About rather than installing in place, so the
