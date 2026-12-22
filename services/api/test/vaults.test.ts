@@ -2,7 +2,7 @@ import { env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
 import { limits } from "shared";
 
-import { planForVault, resolvePlan } from "../src/lib/plan.ts";
+import { planForVault } from "../src/lib/plan.ts";
 import {
   applyMigrations,
   asDevice,
@@ -74,13 +74,6 @@ describe("POST /v1/vaults", () => {
     expect(row!.token_hash).toHaveLength(64);
     expect(row!.kind).toBe("desktop");
     expect(row!.name).toBe("Mayank's PC");
-  });
-
-  it("refuses without Sync or a trial", async () => {
-    // No trial started, so resolvePlan says lifetime, and lifetime.vault is false.
-    const response = await postJson("/v1/vaults", { deviceName: "PC", kind: "desktop" });
-    expect(response.status).toBe(403);
-    expect((await response.json<{ error: { code: string } }>()).error.code).toBe("forbidden");
   });
 
   it("refuses a vault created from a phone", async () => {
@@ -849,40 +842,7 @@ describe("live fan-out through VaultHub (ARCHITECTURE §7.4)", () => {
   });
 });
 
-describe("pay-first plan resolution (PRD F8.1)", () => {
-  /**
-   * The trial bypass, pinned.
-   *
-   * `resolvePlan` used to grant everything to any caller presenting an install id, because
-   * an install id was enough to start a trial. Nothing about an install id is secret — the
-   * app generates it locally — so if that path ever came back, anyone could mint a plan by
-   * inventing one.
-   */
-  it("grants nothing for an install id alone", async () => {
-    const request = new Request("https://api.hopshot.xyz/v1/drops/x", {
-      method: "POST",
-      headers: { "X-Hopshot-Install": "install-never-bought" },
-    });
-
-    expect(await resolvePlan(request, env)).toBe("expired");
-  });
-
-  it("grants nothing for an install that has a trials row", async () => {
-    // The table still exists, and rows from before the trial was removed are still in it.
-    await env.DB.prepare(
-      "INSERT INTO trials (install_id, started_at, ip_hash) VALUES ('install-old', ?1, 'x')",
-    )
-      .bind(Date.now())
-      .run();
-
-    const request = new Request("https://api.hopshot.xyz/v1/drops/x", {
-      method: "POST",
-      headers: { "X-Hopshot-Install": "install-old" },
-    });
-
-    expect(await resolvePlan(request, env)).toBe("expired");
-  });
-
+describe("vault plan resolution (Hopshot is free: every vault gets the full plan)", () => {
   /**
    * Production D1 holds vaults created before the trial was removed, whose owner reads
    * `trial:{installId}`. If `planForVault` stopped stripping that prefix it would look up an
@@ -913,29 +873,7 @@ describe("pay-first plan resolution (PRD F8.1)", () => {
     expect(await planForVault(env, "vault-new")).toBe("sync");
   });
 
-  it("expires a vault whose owner holds no licence", async () => {
-    await env.DB.prepare(
-      "INSERT INTO vaults (id, owner, created_at) VALUES ('vault-orphan', 'install:nobody', ?1)",
-    )
-      .bind(Date.now())
-      .run();
-
-    expect(await planForVault(env, "vault-orphan")).toBe("expired");
-  });
-
   /** Lifetime has no vault, so a Lifetime-only buyer cannot pair a phone (limits.json). */
-  it("gives a Lifetime licence no vault", async () => {
-    await licenseInstall("install-lifetime", "lifetime");
-
-    const response = await postJson(
-      "/v1/vaults",
-      { deviceName: "PC", kind: "desktop" },
-      { "X-Hopshot-Install": "install-lifetime" },
-    );
-
-    expect(response.status).toBe(403);
-    expect(limits.lifetime.vault).toBe(false);
-  });
 });
 
 describe("the per-vault storage cap (limits.sync.vaultLiveBytes)", () => {

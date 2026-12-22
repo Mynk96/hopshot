@@ -4,7 +4,6 @@ import { listen } from "@tauri-apps/api/event";
 import { useCallback, useEffect, useState } from "react";
 import { Icon } from "../shelf/icons";
 import { Devices } from "./Devices";
-import { License } from "./License";
 import { HotkeyRecorder } from "./HotkeyRecorder";
 import { Group, Row, Segmented, Switch } from "./controls";
 import { Privacy } from "./Privacy";
@@ -13,7 +12,8 @@ import type { AppSettings, CatchStatus, HotkeyConflict, PlanStatus, Tab } from "
 /**
  * Settings (DESIGN S7, 720x520, sidebar + content), matching `design/mockups.html`.
  *
- * General, Shelf, Devices, License, Privacy and About are all live.
+ * General, Shelf, Devices, Privacy and About. There is no License tab: Hopshot is free and
+ * open source (Dec 2026).
  *
  * Every write goes through `set_settings`, which validates, persists and re-binds the
  * global shortcuts in one call — so the UI never has to keep its own copy in sync.
@@ -23,7 +23,6 @@ const TABS: { key: Tab; label: string; icon: string }[] = [
   { key: "general", label: "General", icon: "settings" },
   { key: "shelf", label: "Shelf", icon: "layers" },
   { key: "devices", label: "Devices", icon: "smartphone" },
-  { key: "license", label: "License", icon: "key" },
   { key: "privacy", label: "Privacy", icon: "shield" },
   { key: "about", label: "About", icon: "info" },
 ];
@@ -38,7 +37,10 @@ export default function Settings() {
    * whatever the user had open.
    */
   useEffect(() => {
-    const subscription = listen<Tab>("settings:tab", (event) => setTab(event.payload));
+    const subscription = listen<Tab>("settings:tab", (event) =>
+      // "license" is gone; older code paths that still ask for it get General.
+      setTab(event.payload === "license" ? "general" : event.payload),
+    );
     return () => {
       void subscription.then((off) => off());
     };
@@ -152,7 +154,6 @@ export default function Settings() {
         )}
         {tab === "shelf" && <Shelf settings={settings} plan={plan} onUpdate={update} />}
         {tab === "devices" && <Devices settings={settings} onUpdate={update} />}
-        {tab === "license" && <License />}
         {tab === "privacy" && <Privacy />}
         {tab === "about" && <About />}
       </main>

@@ -1,7 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { useCallback, useEffect, useState } from "react";
-import { limits } from "shared";
 import { toKeycaps } from "../settings/HotkeyRecorder";
 import type { AppSettings } from "../settings/types";
 import { Icon } from "../shelf/icons";
@@ -14,22 +13,16 @@ import { BrandMark } from "../shelf/Shelf";
  * install shows. Rust opens it while `settings.onboarded` is false; Finish or the close
  * button sets it.
  *
- * Free plan (docs/designs/free-plan.md): the Plan step offers Start free or Unlock, and
- * either way Try it comes next, because the Free plan captures. There is no stats checkbox;
- * usage counts are always on and disclosed (ARCHITECTURE §7.10).
+ * Hopshot is free and open source (Dec 2026), so there is no plan step. There is no stats
+ * checkbox; usage counts are always on and disclosed (ARCHITECTURE §7.10).
  */
 
-type Step = "welcome" | "permission" | "pay" | "try" | "done";
+type Step = "welcome" | "permission" | "try" | "done";
 type Access = "granted" | "denied" | "unknown";
 
 const isMac = navigator.userAgent.includes("Mac");
-/**
- * The macOS permission step only exists on macOS (Windows has no such gate). The plan choice
- * comes before Try it so the user knows what Free includes before the first capture.
- */
-const STEPS: Step[] = isMac
-  ? ["welcome", "permission", "pay", "try", "done"]
-  : ["welcome", "pay", "try", "done"];
+/** The macOS permission step only exists on macOS (Windows has no such gate). */
+const STEPS: Step[] = isMac ? ["welcome", "permission", "try", "done"] : ["welcome", "try", "done"];
 /** How often the permission row re-checks while the user is in System Settings. */
 const POLL_MS = 1000;
 
@@ -39,8 +32,6 @@ export default function Onboarding() {
   const [shelfHotkey, setShelfHotkey] = useState("CmdOrCtrl+Shift+1");
   const [access, setAccess] = useState<Access>("unknown");
   const [captured, setCaptured] = useState(false);
-  /** Whether this computer holds a licence; null until the first read. */
-  const [licensed, setLicensed] = useState<boolean | null>(null);
   const [theme, setTheme] = useState<AppSettings["theme"] | null>(null);
 
   // index.html ships data-theme="dark" (the shelf and overlay need it before first paint).
@@ -77,21 +68,6 @@ export default function Onboarding() {
     return () => clearInterval(timer);
   }, [step, checkAccess]);
 
-  // Licence state: read now, and again when a purchase or restore lands (the app polls the
-  // checkout claim and emits license:changed when it is done).
-  useEffect(() => {
-    const read = () =>
-      void invoke<{ plan: string }>("plan_state")
-        // `expired` is the Free plan (docs/designs/free-plan.md); anything else is paid.
-        .then((state) => setLicensed(state.plan !== "expired"))
-        .catch(() => undefined);
-    read();
-    const subscriptions = [listen("license:changed", read), listen("plan:changed", read)];
-    return () => {
-      for (const pending of subscriptions) void pending.then((off) => off());
-    };
-  }, []);
-
   // The "Try it" step completes itself when a capture lands on the shelf.
   useEffect(() => {
     const subscription = listen("shelf:highlight", () => setCaptured(true));
@@ -109,12 +85,8 @@ export default function Onboarding() {
     setStep((current) => {
       if (current !== from) return current;
       let after = STEPS[STEPS.indexOf(from) + 1];
-      // Skip what is already done: permission granted (or relaunched after "Quit & Reopen"),
-      // and payment when this computer is already licensed.
-      while (
-        (after === "permission" && access === "granted") ||
-        (after === "pay" && licensed === true)
-      ) {
+      // Skip what is already done: permission granted (or relaunched after "Quit & Reopen").
+      while (after === "permission" && access === "granted") {
         after = STEPS[STEPS.indexOf(after) + 1];
       }
       return after ?? current;
@@ -138,11 +110,8 @@ export default function Onboarding() {
             onOpen={() => void invoke("permissions_open_settings").catch(() => undefined)}
           />
         )}
-        {step === "pay" && <Pay licensed={licensed === true} />}
         {step === "try" && <TryIt keys={toKeycaps(hotkey)} captured={captured} />}
-        {step === "done" && (
-          <Done shelfKeys={toKeycaps(shelfHotkey)} licensed={licensed === true} />
-        )}
+        {step === "done" && <Done shelfKeys={toKeycaps(shelfHotkey)} />}
       </div>
 
       <footer className="flex items-center justify-between">
@@ -172,11 +141,7 @@ export default function Onboarding() {
               }
               onClick={next}
             >
-              {step === "welcome"
-                ? "Get started"
-                : step === "pay" && licensed !== true
-                  ? "Start free"
-                  : "Continue"}
+              {step === "welcome" ? "Get started" : "Continue"}
             </button>
           )}
         </div>
@@ -293,74 +258,12 @@ function TryIt({ keys, captured }: { keys: string[]; captured: boolean }) {
   );
 }
 
-function Pay({ licensed }: { licensed: boolean }) {
-  const [started, setStarted] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const price = limits.pricing.display;
-  return (
-    <>
-      <h1 className="text-heading">Start free, or unlock everything</h1>
-      <p className="mt-3 text-body text-text-2">
-        <b className="text-body-strong">Free:</b> {limits.free.capturesPerDay} screenshots and{" "}
-        {limits.free.dropsPerDay} sends to your phone a day, {limits.free.maxPins} pinned.
-      </p>
-      <p className="mt-2 text-body text-text-2">
-        <b className="text-body-strong">{price} once:</b> unlimited screenshots, a paired phone, and
-        3 computers. No subscription. 14-day refund, no questions.
-      </p>
-      <div className="mt-6 flex flex-wrap gap-2">
-        <button
-          type="button"
-          className="btn btn-primary"
-          disabled={licensed}
-          onClick={() => {
-            setStarted(true);
-            setError(null);
-            // Never fail silently: a click that does nothing reads as a broken app.
-            void invoke("license_buy", { plan: "bundle" }).catch((reason) => {
-              setStarted(false);
-              setError(String(reason) || "Couldn't open checkout. Try again in a moment.");
-            });
-          }}
-        >
-          Unlock · {price} once
-        </button>
-        <button
-          type="button"
-          className="btn btn-secondary"
-          disabled={licensed}
-          onClick={() => void invoke("open_settings", { tab: "license" }).catch(() => undefined)}
-        >
-          Already bought? Restore
-        </button>
-      </div>
-      {error && !licensed && (
-        <p className="mt-5 text-body" role="alert" style={{ color: "var(--danger)" }}>
-          {error}
-        </p>
-      )}
-      {(started || licensed) && (
-        <p
-          className="mt-5 flex items-center gap-2 text-body-strong"
-          role="status"
-          style={{ color: licensed ? "var(--success)" : "var(--text-2)" }}
-        >
-          {licensed ? <Icon name="check" size={14} /> : <span aria-hidden>◌</span>}
-          {licensed ? "Unlocked" : "Finish paying in your browser…"}
-        </p>
-      )}
-    </>
-  );
-}
-
-function Done({ shelfKeys, licensed }: { shelfKeys: string[]; licensed: boolean }) {
+function Done({ shelfKeys }: { shelfKeys: string[] }) {
   return (
     <>
       <h1 className="text-heading">You're all set</h1>
       <p className="mt-3 text-body text-text-2">
-        {licensed
-          ? "Every capture lands on the shelf. Drag it into any app, copy it, or send it to your phone."
-          : `Every capture lands on the shelf. Drag it into any app, copy it, or send it to your phone. You're on Free: ${limits.free.capturesPerDay} screenshots a day. Unlock unlimited for ${limits.pricing.display} once, from the shelf or Settings → License.`}
+        Every capture lands on the shelf. Drag it into any app, copy it, or send it to your phone.
       </p>
       <p className="mt-3 text-body text-text-2">
         Hopshot lives in your menu bar. Show the shelf any time with {shelfKeys.join(" ")}.

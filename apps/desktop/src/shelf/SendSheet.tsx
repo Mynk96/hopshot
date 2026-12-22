@@ -1,5 +1,4 @@
 import { invoke } from "@tauri-apps/api/core";
-import { limits } from "shared";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "./icons";
 
@@ -37,16 +36,10 @@ const QUIET_ZONE_PX = 12;
 
 export function SendSheet({
   itemId,
-  free,
   onClose,
   onToast,
 }: {
   itemId: string;
-  /**
-   * The Free plan (docs/designs/free-plan.md): a few QR sends a day and no paired phone, so
-   * go straight to the QR, and offer the upgrade when the server says today's are used.
-   */
-  free: boolean;
   onClose: () => void;
   onToast: (text: string, kind?: "info" | "error") => void;
 }) {
@@ -82,12 +75,6 @@ export function SendSheet({
     let cancelled = false;
 
     void (async () => {
-      // Free has no paired phone (the vault is paid), so there is nothing to ask about.
-      if (free) {
-        await showQr();
-        return;
-      }
-
       // Ask first, so a paired user never sees a QR they do not need.
       const phones = await invoke<string[]>("paired_phones").catch(() => [] as string[]);
       if (cancelled) return;
@@ -114,7 +101,7 @@ export function SendSheet({
     return () => {
       cancelled = true;
     };
-  }, [itemId, showQr, free]);
+  }, [itemId, showQr]);
 
   // Always hand the shelf back its width, however the sheet closes.
   useEffect(() => {
@@ -223,30 +210,6 @@ export function SendSheet({
         </p>
       )}
 
-      {/* Free: the offer appears at the moment of intent, never as a nag. */}
-      {free && mode.name === "failed" && (
-        <div className="flex flex-col items-start gap-1">
-          <button
-            type="button"
-            className="btn btn-primary btn-compact text-caption"
-            onClick={() =>
-              void invoke("license_buy", { plan: "bundle" }).catch(() =>
-                onToast("Couldn't open checkout. Try again in a moment.", "error"),
-              )
-            }
-          >
-            Unlock · {limits.pricing.display} once
-          </button>
-          <button
-            type="button"
-            className="btn btn-ghost btn-compact text-caption"
-            onClick={() => void invoke("open_settings", { tab: "license" }).catch(() => undefined)}
-          >
-            Already bought? Restore
-          </button>
-        </div>
-      )}
-
       {mode.name === "ready" && (
         <>
           <QrTile svg={mode.drop.qrSvg} />
@@ -281,13 +244,6 @@ export function SendSheet({
             <span aria-hidden>·</span>
             <span>Encrypted</span>
           </p>
-
-          {free && (
-            <p className="text-caption leading-4 text-text-3">
-              Free sends {limits.free.dropsPerDay} a day. A paired phone gets every capture without
-              scanning: {limits.pricing.display} once.
-            </p>
-          )}
         </>
       )}
 
